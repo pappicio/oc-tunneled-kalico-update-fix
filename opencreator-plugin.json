@@ -1,0 +1,21 @@
+{
+  "id": "oc-tunneled-kalico-update-fix",
+  "name": "OpenCreator Kalico Update Fix",
+  "version": "1.0.0",
+  "description": "Tunneled only: hides the Moonraker update-manager 'unofficial remote' warnings for the Creator 5 Kalico fork.",
+  "author": "pappicio",
+  "repository": "https://github.com/pappicio/oc-kalico-update-fix",
+  "tunneled": true,
+  "soc": false,
+  "scripts": {
+    "install": "install.sh",
+    "update": "update.sh",
+    "uninstall": "uninstall.sh"
+  },
+  "restart": [
+    "moonraker"
+  ],
+  "moonraker_components": [
+    "oc_kalico_runtime_patch.py"
+  ]
+}
