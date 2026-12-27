@@ -6,6 +6,7 @@
   "author": "pappicio",
   "homepage": "https://github.com/pappicio/oc-kalico-update-fix",
   "requires": {
+    "models": ["Creator5", "Creator5Pro"],
     "modes": ["sbc"]
   },
   "scripts": {
