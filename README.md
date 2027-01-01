@@ -1,25 +1,35 @@
-# OpenCreator Kalico Update Fix
+# Kalico Update Fix (tunneled)
 
-Tunneled only: hides the Moonraker update-manager 'unofficial remote' warnings for the Creator 5 Kalico fork, and the 'untracked source files' ones for the files that OpenCreator and the plugins link into Moonraker and Klipper.
+Cleaner update page: hides Moonraker's warnings 'Unofficial remote url' and 'Repo not on official remote/branch' for the Creator 5 Kalico, and 'untracked source files' for the .py files that OpenCreator and the plugins link into Moonraker and Klipper. Updates work as before; real problems are still shown.
 
 > **Disclaimer:** use this plugin at your own risk. The author takes no responsibility for any damage to the printer,
 > to prints, to property or to people caused by using it.
 
-**Tunneled mode only** (`"tunneled": true`, `"soc": false` in `opencreator-plugin.json`): it runs on the SBC that hosts Klipper and Moonraker.
+```sh
+oc-plugin install https://github.com/pappicio/oc-tunneled-kalico-update-fix
+```
 
-Loads as a Moonraker component (`[oc_kalico_runtime_patch]`) that filters those warnings. Of the untracked files only the links are hidden, whatever plugin they come from: a real file left in the repository is still reported. Nothing is written in the repositories.
+It is installed **on the SBC** and works in **tunneled mode**, where Klipper and Moonraker run on the SBC. In SoC mode they run on the printer: there the same is done by [oc-kalico-update-fix](https://github.com/pappicio/oc-kalico-update-fix). With both modes in use, install both.
+
+## What it does
+
+| Message of Moonraker's update manager | What the plugin does |
+|---|---|
+| `Unofficial remote url: ...` and `Repo not on official remote/branch, expected: ...` | hidden, **only** for the repository `FlashForge-C5-Modding-Group/kalico`: it is the right one for this printer, Moonraker does not know it |
+| `Repo has untracked source files: [...]` | hidden for files that are **links**: this is how OpenCreator and the plugins add their `.py` to Moonraker and Klipper, whatever plugin they come from |
+| The same, for a real file left in the repository | still shown |
+| Modified files, a repository that has diverged or is damaged, missing updates | still shown |
+
+It only hides messages: it does not update anything, change the repositories or delete files. Updates work as before. It is a
+Moonraker component, in memory only: nothing of Moonraker is changed.
 
 ## What install does
-- Links `oc_kalico_runtime_patch.py` into `~/moonraker/moonraker/components/` and hides it from git status (`.git/info/exclude`).
-- Adds a `moonraker.service` drop-in (`oc-kalico-update-fix.conf`) that restores the link at every start, in case an update removed it.
-- Adds an empty `[oc_kalico_runtime_patch]` section to `~/printer_data/config/moonraker.conf`. Files are backed up before any change.
-- Restarts `moonraker`.
 
-Uninstall reverses exactly that (the shared `[include my-printer.cfg]` line stays).
+- `oc-plugin` links `oc_kalico_runtime_patch.py` into Moonraker, and puts the link back at every start.
+- Adds an empty section `[oc_kalico_runtime_patch]` to `moonraker.conf`, after a backup. Removing the plugin takes it away.
+- Restarts Moonraker.
 
-Needs Moonraker with `update_manager` and the FlashForge-C5-Modding-Group Kalico repo. If the old combined `oc_c5_patches` is installed, uninstall it first: the installer refuses otherwise.
-
-All paths come from the installing user's `$HOME`. Set `OC_NO_RESTART=1` to skip the service restart.
+Disabling or removing the plugin takes all of it away, and the printer works as before.
 
 ## What it installs or checks
 

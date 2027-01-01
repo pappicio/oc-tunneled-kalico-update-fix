@@ -1,13 +1,18 @@
 {
   "id": "oc-tunneled-kalico-update-fix",
   "name": "OpenCreator Kalico Update Fix",
-  "version": "1.2.0",
-  "description": "Tunneled only: hides the Moonraker update-manager 'unofficial remote' warnings for the Creator 5 Kalico fork, and 'untracked source files' for linked plugin files.",
+  "version": "1.2.1",
+  "description": "Cleaner update page: hides Moonraker's warnings 'Unofficial remote url' and 'Repo not on official remote/branch' for the Creator 5 Kalico, and 'untracked source files' for the .py files that OpenCreator and the plugins link into Moonraker and Klipper. Updates work as before; real problems are still shown.",
   "author": "pappicio",
-  "homepage": "https://github.com/pappicio/oc-kalico-update-fix",
+  "homepage": "https://github.com/pappicio/oc-tunneled-kalico-update-fix",
   "requires": {
-    "models": ["Creator5", "Creator5Pro"],
-    "modes": ["sbc"]
+    "models": [
+      "Creator5",
+      "Creator5Pro"
+    ],
+    "modes": [
+      "sbc"
+    ]
   },
   "scripts": {
     "install": "install.sh",
