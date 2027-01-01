@@ -1,13 +1,13 @@
 # OpenCreator Kalico Update Fix
 
-Tunneled only: hides the Moonraker update-manager 'unofficial remote' warnings for the Creator 5 Kalico fork.
+Tunneled only: hides the Moonraker update-manager 'unofficial remote' warnings for the Creator 5 Kalico fork, and the 'untracked source files' ones for the files that OpenCreator and the plugins link into Moonraker and Klipper.
 
 > **Disclaimer:** use this plugin at your own risk. The author takes no responsibility for any damage to the printer,
 > to prints, to property or to people caused by using it.
 
 **Tunneled mode only** (`"tunneled": true`, `"soc": false` in `opencreator-plugin.json`): it runs on the SBC that hosts Klipper and Moonraker.
 
-Loads as a Moonraker component (`[oc_kalico_runtime_patch]`) that filters those two warnings.
+Loads as a Moonraker component (`[oc_kalico_runtime_patch]`) that filters those warnings. Of the untracked files only the links are hidden, whatever plugin they come from: a real file left in the repository is still reported. Nothing is written in the repositories.
 
 ## What install does
 - Links `oc_kalico_runtime_patch.py` into `~/moonraker/moonraker/components/` and hides it from git status (`.git/info/exclude`).
